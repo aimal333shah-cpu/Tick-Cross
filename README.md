@@ -1,11 +1,20 @@
-<div align="center">
+# Tick & Cross — Windows Offline Game
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+This repository contains a self-contained offline Tick & Cross desktop game and its Windows installer configuration.
 
-  <h1>Built with AI Studio</h2>
+## Features
+- Play against the computer (minimax opponent)
+- Two-player local mode
+- Win/draw score tracking
+- New round and reset controls
+- Sound effects with mute toggle
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+## Build locally
+1. Install Node.js 22 or newer.
+2. Run `npm install`.
+3. Run `npm run dist`.
+4. Find the Windows installer in `release/`.
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+The game itself runs locally and does not require an internet connection, account, or API key.
 
-</div>
+Successful GitHub Actions builds publish the Windows `.exe` installer under Releases.
