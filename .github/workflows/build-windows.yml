@@ -1,51 +1,28 @@
-name: Build Aimal Khan Tick & Cross Windows Setup
-
+name: Build Tick & Cross Windows Setup
 on:
-  workflow_dispatch:
   push:
-    paths:
-      - "Aimal-Khan-Tick-Cross-Offline-Installer-Source.zip"
-      - ".github/workflows/build-windows.yml"
-
+    branches: [main]
+  workflow_dispatch:
 permissions:
-  contents: read
-
+  contents: write
 jobs:
-  build:
+  windows-installer:
     runs-on: windows-latest
     steps:
-      - name: Check out source
-        uses: actions/checkout@v4
-
-      - name: Extract uploaded source archive
-        shell: pwsh
-        run: |
-          $archive = "Aimal-Khan-Tick-Cross-Offline-Installer-Source.zip"
-          if (!(Test-Path $archive)) {
-            throw "Source ZIP is missing from the repository root."
-          }
-          Expand-Archive -LiteralPath $archive -DestinationPath . -Force
-          if (!(Test-Path "Aimal-Khan-Tick-Cross/package.json")) {
-            throw "The ZIP does not contain Aimal-Khan-Tick-Cross/package.json."
-          }
-
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: 22
-
       - name: Install dependencies
-        working-directory: Aimal-Khan-Tick-Cross
         run: npm install --no-audit --no-fund
-
       - name: Build Windows installer
-        working-directory: Aimal-Khan-Tick-Cross
-        run: npm run desktop:win
-
-      - name: Upload Windows setup
-        uses: actions/upload-artifact@v4
+        run: npm run dist
+      - name: Publish installer release
+        uses: softprops/action-gh-release@v2
         with:
-          name: Aimal-Khan-Tick-Cross-Windows-Setup
-          path: Aimal-Khan-Tick-Cross/release/*.exe
-          if-no-files-found: error
-          retention-days: 30
+          tag_name: v${{ github.run_number }}
+          name: Tick & Cross Windows Setup v${{ github.run_number }}
+          files: release/*.exe
+          make_latest: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
